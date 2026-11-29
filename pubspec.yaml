@@ -38,9 +38,15 @@ dependencies:
   get: ^4.7.3
   intl: ^0.20.3
 
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "lib/assets/pas_mobile.jpg"
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: ^0.14.3
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -69,6 +75,7 @@ flutter:
     - lib/assets/mieTelur.jpg
     - lib/assets/NasiAyam.png
     - lib/assets/katsu.jpg
+    - lib/assets/pas_mobile.jpg
 
   # To add assets to your application, add an assets section, like this:
   # assets:

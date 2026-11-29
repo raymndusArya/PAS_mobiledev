@@ -12,7 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      title: 'Belajar Flutter Raymundus Arya',
+      title: 'PAS Mobile Dev',
       initialRoute: Routes.loginPage,
       debugShowCheckedModeBanner: false,
       getPages: Routes.myPages,
