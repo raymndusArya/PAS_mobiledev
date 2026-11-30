@@ -17,7 +17,7 @@ class LoginPage extends StatelessWidget {
       appBar: AppBar(
         centerTitle: true,
         backgroundColor: bgColor,
-        title: Text("Login", style: TextStyle(color: Colors.white)),
+        title: Text("", style: TextStyle(color: Colors.white)),
       ),
       body: Center(
         child: Column(
@@ -37,7 +37,7 @@ class LoginPage extends StatelessWidget {
             SizedBox(height: 20),
 
             Container(
-              width: 400,
+              width: 350,
               child: CustomTextfield(
                 myHint: "Masukkan Username",
                 onChanged: (value) => controller.txtUsername = value,
@@ -46,7 +46,7 @@ class LoginPage extends StatelessWidget {
             SizedBox(height: 20),
 
             Container(
-              width: 400,
+              width: 350,
               child: CustomTextfield(
                 myHint: "Masukkan Password",
                 onChanged: (value) => controller.txtPassword = value,
@@ -59,7 +59,7 @@ class LoginPage extends StatelessWidget {
               () => controller.isLoading.value
                   ? CircularProgressIndicator()
                   : SizedBox(
-                      width: 400,
+                      width: 350,
                       height: 50,
                       child: CustomButton(
                         myText: "Lanjutkan",

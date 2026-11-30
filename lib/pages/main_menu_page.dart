@@ -6,6 +6,7 @@ class MainMenuPage extends StatelessWidget {
   MainMenuPage({super.key});
 
   final controller = Get.put(MainMenuController());
+  static const Color bgColor = Color(0xFF2B2B2B);
 
   @override
   Widget build(BuildContext context) {
@@ -16,6 +17,9 @@ class MainMenuPage extends StatelessWidget {
           index: controller.selectedIndex.value,
         ),
         bottomNavigationBar: BottomNavigationBar(
+          backgroundColor: bgColor,
+          selectedItemColor: Colors.white,
+          unselectedItemColor: Colors.white,
           currentIndex: controller.selectedIndex.value,
           onTap: controller.changePage,
 

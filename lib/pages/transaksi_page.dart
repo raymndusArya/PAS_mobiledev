@@ -8,8 +8,7 @@ class TransaksiPages extends StatelessWidget {
 
   static final formatAngka = NumberFormat.decimalPattern('id_ID');
   
-  String Rp(num nilai) => 
-    'Rp${formatAngka.format(nilai.round())}';
+  String Rp(num nilai) => 'Rp${formatAngka.format(nilai.round())}';
 
   final controller = Get.put(TransaksiController());
   static const Color bgColor = Color(0xFF2B2B2B);
@@ -17,7 +16,16 @@ class TransaksiPages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text("Transaksi Page")),
+      backgroundColor: bgColor,
+      appBar: AppBar(
+        centerTitle: true,
+        iconTheme: IconThemeData(color: Colors.white),
+        title: Text("Transaksi Page",
+        style: TextStyle(
+          color: Colors.white
+        ),),
+        backgroundColor: bgColor,
+        ),
       body: Obx(() {
         final transaksi = controller.transaksi.value;
 
@@ -32,7 +40,10 @@ class TransaksiPages extends StatelessWidget {
               Text(
                 'Subtotal: ${Rp(transaksi.subtotal)}',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 22),
+                style: TextStyle(
+                  fontSize: 22,
+                  color: Colors.white
+                ),
               ),
 
               SizedBox(height: 30),
@@ -40,7 +51,10 @@ class TransaksiPages extends StatelessWidget {
               Text(
                 'PPN: ${Rp(transaksi.ppn)}',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 22),
+                style: TextStyle(
+                  fontSize: 22,
+                  color: Colors.white
+                  ),
               ),
 
               SizedBox(height: 22),
@@ -48,7 +62,8 @@ class TransaksiPages extends StatelessWidget {
               Text(
                 'Total: ${Rp(transaksi.total)}',
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 22),
+                style: TextStyle(fontSize: 22,
+                color: Colors.white),
               ),
 
               SizedBox(height: 22),

@@ -85,11 +85,12 @@ class DetailMakananPages extends StatelessWidget {
             title: 'Deskripsi',
             child: Text(
               controller.makanan.deskripsi,
-              style: TextStyle(fontSize: 15, color: Colors.white70),
+              style: TextStyle(fontSize: 15, color: Colors.white),
             ),
           ),
 
           CustomTextfield(
+            
             myHint: 'Masukkan Jumlah yang ingin dibeli',
             initialValue: controller.jumlah,
             onChanged: controller.ubahJumlah,

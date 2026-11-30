@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_mobiledev/models/makanan_models.dart';
 import 'package:pas_mobiledev/models/transaksi_models.dart';
@@ -20,7 +21,10 @@ class DetailMakananController extends GetxController {
     final jumlahPesanan = int.tryParse(jumlah);
 
     if (jumlahPesanan == null || jumlahPesanan < 1) {
-      Get.snackbar('Jumlah tidak valid', 'Masukkan jumlah minimal 1.');
+      Get.snackbar('Jumlah tidak valid', 'Masukkan jumlah minimal 1.',
+      snackStyle: SnackStyle.FLOATING,
+      snackPosition: SnackPosition.TOP,
+      backgroundColor: Colors.white);
       return null;
     }
 
