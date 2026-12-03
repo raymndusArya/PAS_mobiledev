@@ -1,12 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pas_mobiledev/components/cart_badge_button.dart';
-import 'package:pas_mobiledev/components/custom_button.dart';
 import 'package:pas_mobiledev/components/custom_section.dart';
 import 'package:pas_mobiledev/components/custom_textfield.dart';
-import 'package:pas_mobiledev/controller/cart_controller.dart';
 import 'package:pas_mobiledev/controller/detail_makanan_controller.dart';
-import 'package:pas_mobiledev/routes.dart';
 
 class DetailMakananPages extends GetView<DetailMakananController> {
   const DetailMakananPages({super.key});
@@ -20,19 +17,19 @@ class DetailMakananPages extends GetView<DetailMakananController> {
     return Scaffold(
       backgroundColor: bgColor,
       appBar: AppBar(
-        title: const Text('Detail Makanan'),
+        title: Text('Detail Makanan'),
         centerTitle: true,
         backgroundColor: bgColor,
         foregroundColor: Colors.white,
-        actions: const [CartBadgeButton()],
+        actions: [CartBadgeButton()],
       ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.all(16),
         children: [
           // Tempat Gambar
           Container(
             height: 200,
-            margin: const EdgeInsets.only(bottom: 16),
+            margin: EdgeInsets.only(bottom: 16),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(16),
               image: DecorationImage(
@@ -50,7 +47,7 @@ class DetailMakananPages extends GetView<DetailMakananController> {
               children: [
                 Text(
                   makanan.namaMakanan,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                     color: Colors.white,
@@ -58,10 +55,10 @@ class DetailMakananPages extends GetView<DetailMakananController> {
                 ),
                 Row(
                   children: [
-                    const Icon(Icons.star, color: Colors.amber),
+                    Icon(Icons.star, color: Colors.amber),
                     Text(
                       makanan.rating,
-                      style: const TextStyle(fontSize: 18, color: Colors.white),
+                      style: TextStyle(fontSize: 18, color: Colors.white),
                     ),
                   ],
                 ),
@@ -74,7 +71,7 @@ class DetailMakananPages extends GetView<DetailMakananController> {
             title: 'Harga',
             child: Text(
               makanan.harga,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 20,
                 color: Color.fromARGB(255, 252, 252, 252),
               ),
@@ -86,7 +83,7 @@ class DetailMakananPages extends GetView<DetailMakananController> {
             title: 'Deskripsi',
             child: Text(
               makanan.deskripsi,
-              style: const TextStyle(fontSize: 15, color: Colors.white),
+              style: TextStyle(fontSize: 15, color: Colors.white),
             ),
           ),
 
@@ -96,58 +93,42 @@ class DetailMakananPages extends GetView<DetailMakananController> {
             isNumber: true,
           ),
 
-          const SizedBox(height: 30),
+          SizedBox(height: 30),
 
-          CustomButton(
-            myText: 'Tambah ke Keranjang',
-            onPressed: _tambahKeKeranjang,
-          ),
-
-          const SizedBox(height: 10),
-
-          OutlinedButton(
-            onPressed: _beliSekarang,
-            style: OutlinedButton.styleFrom(
-              foregroundColor: Colors.white,
-              side: const BorderSide(color: Colors.white38),
-              padding: const EdgeInsets.symmetric(vertical: 14),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(8),
+          Row(
+            children: [
+              Tooltip(
+                message: 'Tambah ke Keranjang',
+                child: OutlinedButton(
+                  onPressed: controller.tambahKeKeranjang,
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: BorderSide(color: Colors.white38),
+                    minimumSize: Size(64, 52),
+                    padding: EdgeInsets.zero,
+                    shape: StadiumBorder(),
+                  ),
+                  child: Icon(Icons.add_shopping_cart),
+                ),
               ),
-            ),
-            child: const Text(
-              'Beli Sekarang',
-              style: TextStyle(fontWeight: FontWeight.bold),
-            ),
+              SizedBox(width: 12),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: controller.beliSekarang,
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Color.fromARGB(255, 13, 150, 255),
+                    foregroundColor: Colors.white,
+                    minimumSize: Size.fromHeight(52),
+                    shape: StadiumBorder(),
+                    textStyle: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  child: Text('Beli Sekarang'),
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
-  }
-
-  void _tambahKeKeranjang() {
-    final jumlah = controller.validasiJumlah();
-    if (jumlah == null) return;
-
-    Get.find<CartController>().addItem(controller.makanan, jumlah: jumlah);
-    controller.resetJumlah();
-
-    Get.snackbar(
-      'Berhasil',
-      '${controller.makanan.namaMakanan} ditambahkan ke keranjang.',
-      snackPosition: SnackPosition.BOTTOM,
-      backgroundColor: Colors.white,
-      colorText: Colors.black,
-    );
-  }
-
-  void _beliSekarang() {
-    final jumlah = controller.validasiJumlah();
-    if (jumlah == null) return;
-
-    Get.find<CartController>().addItem(controller.makanan, jumlah: jumlah);
-    controller.resetJumlah();
-
-    Get.toNamed(Routes.cartPage);
   }
 }

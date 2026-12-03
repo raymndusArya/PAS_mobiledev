@@ -10,6 +10,9 @@ class CartController extends GetxService {
 
   int get totalItems => items.fold(0, (total, item) => total + item.jumlah);
 
+  /// Jumlah jenis makanan di keranjang (bukan total kuantitas).
+  int get itemCount => items.length;
+
   int get subtotal => items.fold(0, (total, item) => total + item.subtotal);
 
   double get ppn => subtotal * ppnRate;

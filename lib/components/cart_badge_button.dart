@@ -11,7 +11,7 @@ class CartBadgeButton extends StatelessWidget {
     final cart = Get.find<CartController>();
 
     return Obx(() {
-      final jumlah = cart.totalItems;
+      final jumlah = cart.itemCount;
 
       return IconButton(
         tooltip: 'Keranjang',

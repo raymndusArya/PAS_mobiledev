@@ -26,6 +26,16 @@ void main() {
       expect(cart.total, 31500);
     });
 
+    test('itemCount menghitung jenis item, bukan total kuantitas', () {
+      final cart = CartController();
+
+      cart.addItem(makanan('Nasi Goreng', 'Rp 15.000'), jumlah: 3);
+      cart.addItem(makanan('Mie Ayam', 'Rp 12.000'), jumlah: 2);
+
+      expect(cart.itemCount, 2);
+      expect(cart.totalItems, 5);
+    });
+
     test('menggabungkan item dengan nama yang sama', () {
       final cart = CartController();
 
