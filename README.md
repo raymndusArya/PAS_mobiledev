@@ -1,17 +1,35 @@
 # pas_mobiledev
 
-A new Flutter project.
+A clean, modern, and extensible Flutter starter application designed to run seamlessly across **Android, iOS, Web, and Desktop**.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- **Cross-Platform Ready:** Configured for Android, iOS, Web, Windows, macOS, and Linux from a single codebase.
+- **Polished Home Screen:** Replaces the default counter template with a welcoming header, concise intro message, and interactive action cards.
+- **Responsive Layout:** Adapts cleanly across mobile phones, tablets, and wide desktop/web viewports.
+- **Modular Architecture:** Cleanly separated layers for assets, reusable UI components, state controllers, menus, models, and pages.
+- **Centralized Routing:** Pre-wired navigation managed in a dedicated `routes.dart` file.
+- **Starter Tests Included:** Smoke and widget tests to verify rendering, navigation, and build health out of the box.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Project Structure
+
+```text
+pas_mobiledev/
+├── lib/
+│   ├── assets/
+│   │   ├── fonts/            # Custom typography and font files
+│   │   └── images/           # Local images, icons, and illustrations
+│   ├── components/           # Reusable UI widgets (cards, buttons, headers)
+│   ├── controller/           # Business logic and state management controllers
+│   ├── menu/                 # Navigation menus, drawers, or bottom nav bars
+│   ├── models/               # Data models and schemas
+│   ├── pages/                # Application screens and placeholder sections
+│   ├── main.dart             # Application entry point
+│   └── routes.dart           # Centralized route definitions and navigation
+├── test/
+│   └── widget_test.dart      # UI smoke tests and navigation verification
+└── pubspec.yaml              # Dependencies and asset declarations
