@@ -12,4 +12,7 @@ class MakananModel {
     required this.gambar,
     required this.rating,
   });
+
+  int get hargaAngka =>
+      int.tryParse(harga.replaceAll(RegExp(r'[^0-9]'), '')) ?? 0;
 }

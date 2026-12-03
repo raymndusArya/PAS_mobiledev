@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pas_mobiledev/bindings/initial_binding.dart';
 import 'package:pas_mobiledev/routes.dart';
+
 void main() {
   runApp(const MyApp());
 }
@@ -15,6 +17,7 @@ class MyApp extends StatelessWidget {
       title: 'PAS Mobile Dev',
       initialRoute: Routes.loginPage,
       debugShowCheckedModeBanner: false,
+      initialBinding: InitialBinding(),
       getPages: Routes.myPages,
     );
   }

@@ -1,3 +1,6 @@
+import 'package:pas_mobiledev/bindings/detail_makanan_binding.dart';
+import 'package:pas_mobiledev/bindings/transaksi_binding.dart';
+import 'package:pas_mobiledev/pages/cart_page.dart';
 import 'package:pas_mobiledev/pages/login_page.dart';
 import 'package:pas_mobiledev/pages/main_menu_page.dart';
 import 'package:get/get.dart';
@@ -10,14 +13,23 @@ class Routes {
   static const mainMenuPage = "/mainmenu";
   static const detailMakanan = "/detailMakanan";
   static const listMakanan = "/listMakanan";
+  static const cartPage = "/cart";
   static const transaksiPage = "/transaksiPage";
 
   static final myPages = [
     GetPage(name: loginPage, page: () => LoginPage()),
     GetPage(name: mainMenuPage, page: () => MainMenuPage()),
-    GetPage(name: detailMakanan, page: () => DetailMakananPages()),
+    GetPage(name: cartPage, page: () => const CartPage()),
+    GetPage(
+      name: detailMakanan,
+      page: () => const DetailMakananPages(),
+      binding: DetailMakananBinding(),
+    ),
     GetPage(name: listMakanan, page: () => ListMakananPage()),
-    GetPage(name: transaksiPage, page: () => TransaksiPages())
+    GetPage(
+      name: transaksiPage,
+      page: () => const TransaksiPages(),
+      binding: TransaksiBinding(),
+    ),
   ];
 }
-

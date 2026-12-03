@@ -4,7 +4,8 @@ import 'package:flutter/services.dart';
 class CustomTextfield extends StatelessWidget {
   final String myHint;
   final String initialValue;
-  final ValueChanged<String> onChanged;
+  final TextEditingController? controller;
+  final ValueChanged<String>? onChanged;
   final bool isPassword;
   final bool isNumber;
 
@@ -14,7 +15,8 @@ class CustomTextfield extends StatelessWidget {
   const CustomTextfield({
     super.key,
     required this.myHint,
-    required this.onChanged,
+    this.controller,
+    this.onChanged,
     this.initialValue = '',
     this.isPassword = false,
     this.isNumber = false,
@@ -24,7 +26,8 @@ class CustomTextfield extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
-      initialValue: initialValue,
+      controller: controller,
+      initialValue: controller == null ? initialValue : null,
       onChanged: onChanged,
       obscureText: isPassword,
       keyboardType: isNumber ? TextInputType.number : TextInputType.text,

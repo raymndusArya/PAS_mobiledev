@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pas_mobiledev/components/cart_badge_button.dart';
 import 'package:pas_mobiledev/controller/list_makanan_controller.dart';
 import 'package:pas_mobiledev/routes.dart';
 import 'package:pas_mobiledev/components/custom_makanan_card.dart';
@@ -19,6 +20,7 @@ class HomeMenu extends StatelessWidget {
           backgroundColor: bgColor,
           foregroundColor: Colors.white,
           elevation: 0,
+          actions: const [CartBadgeButton()],
         ),
         body: Container(
           margin: EdgeInsets.all(10),
