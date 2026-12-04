@@ -50,6 +50,16 @@ class TransaksiPages extends GetView<TransaksiController> {
                   label: 'Subtotal',
                   value: formatRupiah(transaksi.subtotal),
                 ),
+                if (transaksi.diskon > 0) ...[
+                  const SizedBox(height: 8),
+                  SummaryRow(
+                    label: transaksi.kodeDiskon == null
+                        ? 'Diskon'
+                        : 'Diskon (${transaksi.kodeDiskon})',
+                    value: '-${formatRupiah(transaksi.diskon)}',
+                    valueColor: Colors.greenAccent,
+                  ),
+                ],
                 const SizedBox(height: 8),
                 SummaryRow(
                   label: 'PPN (5%)',

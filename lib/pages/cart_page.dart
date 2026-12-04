@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:pas_mobiledev/components/cart_item_tile.dart';
 import 'package:pas_mobiledev/components/cart_summary_panel.dart';
 import 'package:pas_mobiledev/components/empty_cart_state.dart';
+import 'package:pas_mobiledev/components/promo_code_field.dart';
 import 'package:pas_mobiledev/controller/cart_controller.dart';
 import 'package:pas_mobiledev/routes.dart';
 import 'package:pas_mobiledev/utils/confirm_dialog.dart';
@@ -58,8 +59,16 @@ class CartPage extends GetView<CartController> {
                 },
               ),
             ),
+            PromoCodeField(
+              kodeAktif: controller.kodeDiskon,
+              deskripsiAktif: controller.diskonAktif.value?.deskripsi,
+              onApply: terapkanPromo,
+              onRemove: controller.hapusDiskon,
+            ),
             CartSummaryPanel(
               subtotal: controller.subtotal,
+              diskon: controller.nilaiDiskon,
+              kodeDiskon: controller.kodeDiskon,
               ppn: controller.ppn,
               total: controller.total,
               onCheckout: checkout,
@@ -80,6 +89,22 @@ class CartPage extends GetView<CartController> {
     if (kosongkan) {
       controller.clear();
     }
+  }
+
+  String? terapkanPromo(String kode) {
+    final pesan = controller.terapkanDiskon(kode);
+
+    if (pesan == null) {
+      Get.snackbar(
+        'Promo diterapkan',
+        'Kode ${kode.trim().toUpperCase()} berhasil dipakai.',
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.white,
+        colorText: Colors.black,
+      );
+    }
+
+    return pesan;
   }
 
   void checkout() {

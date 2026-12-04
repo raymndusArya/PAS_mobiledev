@@ -4,12 +4,14 @@ class SummaryRow extends StatelessWidget {
   final String label;
   final String value;
   final bool isTotal;
+  final Color? valueColor;
 
   const SummaryRow({
     super.key,
     required this.label,
     required this.value,
     this.isTotal = false,
+    this.valueColor,
   });
 
   @override
@@ -24,7 +26,10 @@ class SummaryRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(label, style: style),
-        Text(value, style: style),
+        Text(
+          value,
+          style: valueColor == null ? style : style.copyWith(color: valueColor),
+        ),
       ],
     );
   }

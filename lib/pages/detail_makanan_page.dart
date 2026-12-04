@@ -4,6 +4,7 @@ import 'package:pas_mobiledev/components/cart_badge_button.dart';
 import 'package:pas_mobiledev/components/custom_section.dart';
 import 'package:pas_mobiledev/components/custom_textfield.dart';
 import 'package:pas_mobiledev/controller/detail_makanan_controller.dart';
+import 'package:pas_mobiledev/utils/currency.dart';
 
 class DetailMakananPages extends GetView<DetailMakananController> {
   const DetailMakananPages({super.key});
@@ -69,12 +70,51 @@ class DetailMakananPages extends GetView<DetailMakananController> {
           // Harga di detail
           CustomSection(
             title: 'Harga',
-            child: Text(
-              makanan.harga,
-              style: TextStyle(
-                fontSize: 20,
-                color: Color.fromARGB(255, 252, 252, 252),
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Text(
+                      formatRupiah(makanan.hargaBayar),
+                      style: TextStyle(
+                        fontSize: 20,
+                        color: Color.fromARGB(255, 252, 252, 252),
+                      ),
+                    ),
+                    if (makanan.hasDiskon) ...[
+                      SizedBox(width: 8),
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Colors.redAccent,
+                          borderRadius: BorderRadius.circular(6),
+                        ),
+                        child: Text(
+                          '-${makanan.diskonPersen}%',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                if (makanan.hasDiskon)
+                  Text(
+                    formatRupiah(makanan.hargaAsli),
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: Colors.white38,
+                      decoration: TextDecoration.lineThrough,
+                    ),
+                  ),
+              ],
             ),
           ),
 

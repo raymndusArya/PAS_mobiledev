@@ -5,6 +5,8 @@ import 'package:pas_mobiledev/utils/currency.dart';
 
 class CartSummaryPanel extends StatelessWidget {
   final int subtotal;
+  final int diskon;
+  final String? kodeDiskon;
   final double ppn;
   final double total;
   final VoidCallback onCheckout;
@@ -12,6 +14,8 @@ class CartSummaryPanel extends StatelessWidget {
   const CartSummaryPanel({
     super.key,
     required this.subtotal,
+    this.diskon = 0,
+    this.kodeDiskon,
     required this.ppn,
     required this.total,
     required this.onCheckout,
@@ -31,6 +35,14 @@ class CartSummaryPanel extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             SummaryRow(label: 'Subtotal', value: formatRupiah(subtotal)),
+            if (diskon > 0) ...[
+              const SizedBox(height: 8),
+              SummaryRow(
+                label: kodeDiskon == null ? 'Diskon' : 'Diskon ($kodeDiskon)',
+                value: '-${formatRupiah(diskon)}',
+                valueColor: Colors.greenAccent,
+              ),
+            ],
             const SizedBox(height: 8),
             SummaryRow(label: 'PPN (5%)', value: formatRupiah(ppn)),
             const Divider(color: Colors.white24, height: 24),

@@ -6,7 +6,7 @@ class CartItemModel {
 
   const CartItemModel({required this.makanan, this.jumlah = 1});
 
-  int get hargaSatuan => makanan.hargaAngka;
+  int get hargaSatuan => makanan.hargaBayar;
 
   int get subtotal => hargaSatuan * jumlah;
 

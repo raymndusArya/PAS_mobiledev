@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pas_mobiledev/models/makanan_models.dart';
+import 'package:pas_mobiledev/utils/currency.dart';
 
 class CustomMakananCard extends StatelessWidget {
   final MakananModel makanan;
@@ -58,13 +59,30 @@ class CustomMakananCard extends StatelessWidget {
                       ),
                       SizedBox(height: 4),
 
-                      Text(
-                        makanan.harga,
-                        style: TextStyle(
-                          color: Color.fromARGB(255, 191, 193, 190),
-                          fontWeight: FontWeight.w600,
-                        ),
+                      Row(
+                        children: [
+                          Text(
+                            formatRupiah(makanan.hargaBayar),
+                            style: TextStyle(
+                              color: Color.fromARGB(255, 191, 193, 190),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          if (makanan.hasDiskon) ...[
+                            SizedBox(width: 6),
+                            _BadgeDiskon(persen: makanan.diskonPersen),
+                          ],
+                        ],
                       ),
+                      if (makanan.hasDiskon)
+                        Text(
+                          formatRupiah(makanan.hargaAsli),
+                          style: TextStyle(
+                            color: Colors.white38,
+                            fontSize: 12,
+                            decoration: TextDecoration.lineThrough,
+                          ),
+                        ),
                     ],
                   ),
                 ],
@@ -76,6 +94,31 @@ class CustomMakananCard extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BadgeDiskon extends StatelessWidget {
+  final int persen;
+
+  const _BadgeDiskon({required this.persen});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      decoration: BoxDecoration(
+        color: Colors.redAccent,
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Text(
+        '-$persen%',
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 11,
+          fontWeight: FontWeight.bold,
         ),
       ),
     );
