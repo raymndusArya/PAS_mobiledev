@@ -1,4 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:pas_mobiledev/controller/cart_controller.dart';
+import 'package:pas_mobiledev/routes.dart';
+import 'package:pas_mobiledev/utils/session_keys.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ProfileMenu extends StatelessWidget {
   const ProfileMenu({super.key});
@@ -122,6 +127,32 @@ class ProfileMenu extends StatelessWidget {
                       ),
                     ),
                   ),
+                  SizedBox(height: 24),
+                  SizedBox(
+                    width: double.infinity,
+                    height: 50,
+                    child: ElevatedButton.icon(
+                      onPressed: () async {
+                        final prefs =  await SharedPreferences.getInstance();
+                        await prefs.remove(SessionKeys.token);
+                        await prefs.remove(SessionKeys.username);
+
+                        if(Get.isRegistered<CartController>()) {
+                          Get.find<CartController>().clear();
+                        }
+                        Get.offAllNamed(Routes.loginPage);
+                      }, 
+                      icon: Icon(Icons.logout),
+                      label: Text("Logout"),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Color(0xFFB3261E),
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10)
+                        )
+                      ),
+                      ),
+                  )
                 ],
               ),
             ),

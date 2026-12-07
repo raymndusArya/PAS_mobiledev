@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetMaterialApp(
       title: 'PAS Mobile Dev',
-      initialRoute: Routes.loginPage,
+      initialRoute: Routes.splashPage,
       debugShowCheckedModeBanner: false,
       initialBinding: InitialBinding(),
       getPages: Routes.myPages,

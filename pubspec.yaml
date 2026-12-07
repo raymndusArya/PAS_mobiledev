@@ -37,6 +37,7 @@ dependencies:
   http: ^1.2.0
   get: ^4.7.3
   intl: ^0.20.3
+  shared_preferences: ^2.3.0
 
 flutter_launcher_icons:
   android: true
